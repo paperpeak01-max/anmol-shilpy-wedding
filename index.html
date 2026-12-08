@@ -7,170 +7,237 @@
 <title>Anmol & Shilpy | Wedding Celebration</title>
 
 <style>
-* { box-sizing: border-box; }
+:root {
+  --gold: #b58b3f;
+  --dark-gold: #806027;
+  --cream: #fff8e9;
+  --teal: #28575a;
+  --text: #463b2c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
-  background: #e9e5d8;
-  color: #23434a;
   font-family: Georgia, serif;
-  text-align: center;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, #fffdf5, #f5e8c9);
 }
 
 header {
-  padding: 45px 15px 30px;
-  background: linear-gradient(#173d43, #28575a);
-  color: #fff1d1;
+  text-align: center;
+  padding: 65px 20px 45px;
+  background: linear-gradient(135deg, #fff8e9, #ead6a8);
+  border-bottom: 4px double var(--gold);
+}
+
+header .small-title {
+  color: var(--teal);
+  letter-spacing: 5px;
+  font-size: 13px;
+  text-transform: uppercase;
 }
 
 header h1 {
-  font-size: clamp(35px, 8vw, 65px);
-  margin: 12px 0;
-  font-style: italic;
-  color: #e7c77b;
+  color: var(--dark-gold);
+  font-size: clamp(38px, 8vw, 65px);
+  margin: 18px 0;
 }
 
-header p { letter-spacing: 3px; }
+header p {
+  font-size: 19px;
+  color: var(--teal);
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 30px;
+  margin: 15px;
+}
 
 nav {
-  padding: 15px 5px;
-  background: #f8edcf;
   position: sticky;
   top: 0;
-  z-index: 5;
-  border-bottom: 2px solid #b38a3d;
+  z-index: 10;
+  background: var(--teal);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 8px;
 }
 
 nav a {
-  color: #28575a;
+  color: white;
   text-decoration: none;
-  margin: 0 10px;
+  padding: 9px 13px;
   font-size: 14px;
+  border-radius: 20px;
+}
+
+nav a:hover {
+  background: var(--gold);
+}
+
+.intro {
+  text-align: center;
+  padding: 35px 20px 10px;
+}
+
+.intro h2 {
+  color: var(--teal);
+  font-size: 28px;
+}
+
+.intro p {
+  line-height: 1.7;
+}
+
+.event {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 25px;
+  width: calc(100% - 30px);
+  text-align: center;
+  background: rgba(255, 252, 241, 0.95);
+  border: 3px double var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(91, 69, 30, 0.12);
+  animation: appear 1s ease;
+}
+
+.event h2 {
+  color: var(--teal);
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.event-date {
+  color: var(--dark-gold);
+  font-size: 19px;
   font-weight: bold;
 }
 
-main { padding: 20px 12px; }
-
-.invitation {
-  max-width: 760px;
-  margin: 30px auto;
-  padding: 35px 20px;
-  background: #fff0d5;
-  border: 7px double #b58b3f;
-  outline: 2px solid #e3c77f;
-  outline-offset: 5px;
-  box-shadow: 0 8px 25px #75654b35;
-  position: relative;
-  overflow: hidden;
-}
-
-.invitation::before,
-.invitation::after {
-  content: "❀";
+.event img {
   display: block;
-  color: #b58b3f;
-  font-size: 27px;
-  margin: 5px;
-}
-
-.small {
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.gold { color: #987020; }
-
-.couple {
-  font-size: clamp(35px, 7vw, 58px);
-  font-style: italic;
-  color: #a27b29;
-  margin: 12px 0;
-}
-
-.weds {
-  font-size: 19px;
-  margin: 0;
-}
-
-.event-title {
-  color: #987020;
-  font-size: 28px;
-  letter-spacing: 3px;
-  margin: 15px 0;
-}
-
-h2 {
-  color: #a17a2d;
-  font-size: 25px;
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid #b58b3f;
-  margin: 20px auto;
-  max-width: 430px;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  margin: 22px auto;
+  border: 3px solid var(--gold);
+  border-radius: 8px;
 }
 
 .details {
-  font-size: 17px;
   line-height: 1.9;
+  font-size: 17px;
+  padding: 5px 10px 15px;
 }
 
-.event-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 20px auto;
+.details strong {
+  color: var(--teal);
 }
 
-.event-table td {
-  border: 1px solid #b58b3f;
-  padding: 10px 5px;
+.divider {
+  color: var(--gold);
+  font-size: 25px;
+  margin: 15px;
 }
 
-.gallery {
-  max-width: 850px;
-  margin: 45px auto;
-  padding: 25px 12px;
+.countdown-section {
+  text-align: center;
+  margin: 45px 15px;
+  padding: 35px 15px;
+  background: var(--teal);
+  color: white;
+  border-radius: 15px;
 }
 
-.gallery h2 {
-  color: #28575a;
-  font-size: 32px;
+.countdown-section h2 {
+  color: #f5d99b;
+  font-size: 28px;
 }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.photo {
-  min-height: 150px;
-  border: 3px solid #b58b3f;
-  background: #fff0d5;
+#countdown {
   display: flex;
-  align-items: center;
   justify-content: center;
-  color: #987020;
-  padding: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
 }
 
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.time-box {
+  background: #fff8e9;
+  color: var(--teal);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 75px;
+}
+
+.time-box span {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.time-box small {
+  font-size: 12px;
 }
 
 footer {
-  background: #173d43;
-  color: #fff0d5;
-  padding: 25px 10px;
+  text-align: center;
+  padding: 35px 15px;
+  background: #ead6a8;
+  color: var(--teal);
+  line-height: 1.8;
+  border-top: 3px double var(--gold);
 }
 
-@media(max-width: 480px) {
-  .invitation { padding: 25px 12px; }
-  .details { font-size: 15px; }
-  nav a { margin: 0 5px; font-size: 12px; }
+footer .heart {
+  color: #a53d35;
+  font-size: 23px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 45px 15px 30px;
+  }
+
+  .event {
+    padding: 15px;
+  }
+
+  .event h2 {
+    font-size: 25px;
+  }
+
+  .details {
+    font-size: 16px;
+  }
+
+  nav a {
+    font-size: 12px;
+    padding: 8px;
+  }
 }
 </style>
 </head>
@@ -178,159 +245,194 @@ footer {
 <body>
 
 <header>
-  <p>✦ A CELEBRATION OF LOVE ✦</p>
+  <div class="small-title">Together with our families</div>
+  <div class="ornament">❈ ❈ ❈</div>
   <h1>Anmol & Shilpy</h1>
-  <p>25 JANUARY 2027</p>
+  <p>Wedding Celebration</p>
+  <p>25 January 2027</p>
+  <div class="ornament">❈ ❈ ❈</div>
 </header>
 
 <nav>
+  <a href="#home">Home</a>
+  <a href="#jagran">Mata Ka Jagran</a>
+  <a href="#balle">Balle Balle Night</a>
   <a href="#wedding">Wedding</a>
-  <a href="#jagran">Jagran</a>
-  <a href="#party">Balle Balle</a>
-  <a href="#gallery">Photos</a>
 </nav>
 
-<main>
+<main id="home">
 
-<!-- WEDDING INVITATION -->
-<section class="invitation" id="wedding">
+<section class="intro">
+  <h2>You're Invited!</h2>
+  <p>
+    With love and blessings, we invite you to join us
+    as we celebrate the beautiful wedding of
+    Anmol Chopra and Shilpy Sharma.
+  </p>
+  <div class="divider">✦ ❈ ✦</div>
+</section>
 
-  <p class="small">॥ श्री गणेशाय नमः ॥</p>
+<!-- EVENT 1: MATA KA JAGRAN -->
 
-  <p>With the Heavenly Blessings of</p>
+<section class="event" id="jagran">
+  <h2>🙏 Mata Ka Jagran 🙏</h2>
+  <p class="event-date">Sunday, 17 January 2027</p>
 
-  <p><b>Late Smt. Krishna Rani & Late Sh. Dwarka Dass Chopra</b></p>
-
-  <h2 class="gold">Mrs. Anupama Chopra & Mr. Padam Chopra</h2>
-
-  <p>With hearts full of joy, we solicit your esteemed and gracious presence, along with your family, on the auspicious occasion of WEDDING CEREMONY of our beloved son</p>
-
-  <div class="couple">Anmol Chopra</div>
-  <p class="weds">weds</p>
-  <div class="couple">Shilpy Sharma</div>
-
-  <p>(D/O Mrs. Late Geeta Rani & Mr. Ashok Kumar)</p>
-
-  <hr>
-
-  <h2>ON MONDAY, 25TH JANUARY 2027</h2>
+  <img src="jagran.jpg"
+       alt="Mata Ka Jagran invitation">
 
   <div class="details">
-    <b>Sehra Bandi</b> — 6:00 pm<br>
-    At: <b>AAR KAY HOTEL INN & SUITS</b><br>
-    Kapurthala Road, Jalandhar<br><br>
+    <p><strong>Jyoti Poojan</strong><br>6:00 PM</p>
+    <p><strong>Dinner</strong><br>8:00 PM</p>
 
-    <b>Departure of Baraat</b> — 8:00 pm<br><br>
+    <div class="divider">✦ ❈ ✦</div>
 
-    <b>Venue</b>
-    <h2>VIKRAM RESORT</h2>
+    <p><strong>Venue</strong><br>
+    Chopra Residence<br>
+    #15/B Chopra Cottage<br>
+    Railway Mandi, Near Geeta Mandir<br>
+    Hoshiarpur
+    </p>
+
+    <p><strong>With love,</strong><br>
+    Mrs. Prem Chopra and the Chopra Family
+    </p>
+  </div>
+</section>
+
+<!-- EVENT 2: BALLE BALLE NIGHT -->
+
+<section class="event" id="balle">
+  <h2>💃 Balle Balle Night 🕺</h2>
+  <p class="event-date">Sunday, 24 January 2027</p>
+
+  <img src="balle-balle.jpg"
+       alt="Balle Balle Night invitation">
+
+  <div class="details">
+    <p>
+      <strong>Chopra Family invites you!</strong>
+    </p>
+
+    <p><strong>Time</strong><br>7:00 PM</p>
+
+    <p><strong>Venue</strong><br>At Our Residence</p>
+
+    <div class="divider">✦ ❈ ✦</div>
+
+    <p><strong>Family Flowers</strong></p>
+    <p>
+      Joel • Ayaan • Ansh<br>
+      Anay • Himansh • Domcy
+    </p>
+  </div>
+</section>
+
+<!-- EVENT 3: WEDDING CEREMONY -->
+
+<section class="event" id="wedding">
+  <h2>💍 Wedding Ceremony 💍</h2>
+  <p class="event-date">Monday, 25 January 2027</p>
+
+  <img src="wedding.jpg"
+       alt="Anmol and Shilpy wedding invitation">
+
+  <div class="details">
+    <p><strong>Sehra Bandi</strong><br>
+    6:00 PM<br>
+    AAR KAY HOTEL INN & SUITS<br>
     Kapurthala Road, Jalandhar
+    </p>
+
+    <div class="divider">✦ ❈ ✦</div>
+
+    <p><strong>Departure of Baraat</strong><br>
+    8:00 PM
+    </p>
+
+    <div class="divider">✦ ❈ ✦</div>
+
+    <p><strong>Wedding Venue</strong><br>
+    VIKRAM RESORT<br>
+    Kapurthala Road, Jalandhar
+    </p>
+
+    <p>
+      We look forward to celebrating this special
+      day with you!
+    </p>
   </div>
-
-  <hr>
-
-  <p><b>RSVP — Chopra Family</b></p>
-  <p>M.: 98888-55156, 75087-52500</p>
-  <p>Warm Regards<br>All Relatives & Friends</p>
-
 </section>
 
-<!-- JAGRAN INVITATION -->
-<section class="invitation" id="jagran">
+<!-- COUNTDOWN -->
 
-  <h2 class="event-title">MATA KA JAGRAN</h2>
+<section class="countdown-section">
+  <h2>Countdown to the Wedding</h2>
+  <p>Celebrating Anmol & Shilpy</p>
 
-  <h3>MRS. PREM CHOPRA W/O LATE SH. KIRTI CHOPRA</h3>
-
-  <p><i>As we seek Mata Rani's divine blessings for the couple, we warmly invite you to be a part of this auspicious beginning.</i></p>
-
-  <div class="couple">Anmol Chopra</div>
-  <p class="weds">weds</p>
-  <div class="couple">Shilpy Sharma</div>
-
-  <h2 class="event-title">Save the Date</h2>
-
-  <table class="event-table">
-    <tr>
-      <td><b>17TH JANUARY 2027<br>ON SUNDAY</b></td>
-      <td>Jyoti Poojan</td>
-      <td>6:00 pm</td>
-    </tr>
-    <tr>
-      <td></td>
-      <td>Dinner</td>
-      <td>8:00 pm</td>
-    </tr>
-  </table>
-
-  <div class="details">
-    At<br>
-    <b>Chopra Residence</b><br>
-    #15/B Chopra Cottage Railway Mandi<br>
-    Near Geeta Mandir, Hoshiarpur.<br><br>
-    M.: 98888-55156, 75087-52500
+  <div id="countdown">
+    <div class="time-box">
+      <span id="days">0</span>
+      <small>Days</small>
+    </div>
+    <div class="time-box">
+      <span id="hours">0</span>
+      <small>Hours</small>
+    </div>
+    <div class="time-box">
+      <span id="minutes">0</span>
+      <small>Minutes</small>
+    </div>
+    <div class="time-box">
+      <span id="seconds">0</span>
+      <small>Seconds</small>
+    </div>
   </div>
-
-</section>
-
-<!-- BHALLE BHALLE NIGHT -->
-<section class="invitation" id="party">
-
-  <p><b>CHOPRA FAMILY</b></p>
-  <p>INVITES YOU TO...</p>
-
-  <h2 class="event-title">THE</h2>
-  <h1 style="font-size:clamp(35px,8vw,55px);color:#23434a;">
-    BALLE BALLE
-  </h1>
-  <h2>NIGHT</h2>
-
-  <hr>
-
-  <p><b>LET'S DANCE, CELEBRATE<br>
-  AND MAKE UNFORGETTABLE MEMORIES TOGETHER!</b></p>
-
-  <div class="details">
-    <h2>SUNDAY, 24 JANUARY 2027</h2>
-    <b>TIME</b><br>
-    7:00 PM<br><br>
-    <b>VENUE</b><br>
-    AT OUR RESIDENCE
-  </div>
-
-  <h2>See you there!</h2>
-
-  <hr>
-
-  <p>Family Flowers:</p>
-  <p>Joel, Ayaan, Ansh, Anay, Himansh and Domcy</p>
-
-</section>
-
-<!-- PHOTO GALLERY -->
-<section class="gallery" id="gallery">
-
-  <h2>Our Wedding Memories</h2>
-  <p>Beautiful moments, memories and celebrations ❤️</p>
-
-  <div class="gallery-grid">
-    <div class="photo">Couple Photo 1</div>
-    <div class="photo">Couple Photo 2</div>
-    <div class="photo">Family Photo 1</div>
-    <div class="photo">Family Photo 2</div>
-  </div>
-
-  <p class="small">More wedding memories coming soon...</p>
-
 </section>
 
 </main>
 
 <footer>
-  <h2 style="color:#e7c77b;">Anmol ❤️ Shilpy</h2>
-  <p>With love, from the Chopra Family</p>
-  <p>January 2027</p>
+  <div class="heart">♥</div>
+  <h2>Anmol & Shilpy</h2>
+  <p>Two families, one beautiful celebration.</p>
+  <p>With love, The Chopra Family</p>
+  <div class="ornament">❈ ❈ ❈</div>
 </footer>
+
+<script>
+function updateCountdown() {
+  const weddingDate = new Date("January 25, 2027 18:00:00").getTime();
+  const now = new Date().getTime();
+  const difference = weddingDate - now;
+
+  if (difference <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h2>The Wedding Celebration Has Begun! ❤️</h2>";
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(
+    (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+  );
+  const minutes = Math.floor(
+    (difference % (1000 * 60 * 60)) / (1000 * 60)
+  );
+  const seconds = Math.floor(
+    (difference % (1000 * 60)) / 1000
+  );
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
 
 </body>
 </html>
+
